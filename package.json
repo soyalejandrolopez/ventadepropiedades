@@ -1,0 +1,35 @@
+{
+  "name": "receptia",
+  "private": true,
+  "type": "module",
+  "description": "ReceptIA — SaaS de IA para recepción de llamadas inmobiliarias: agentes de voz, CRM, gestión de propiedades y reserva de citas. Nuxt 4 + Cloudflare Workers (D1, Workers AI) + Wompi.",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "deploy": "npm run build && wrangler deploy",
+    "preview:cf": "npm run build && wrangler dev",
+    "cf-typegen": "wrangler types",
+    "db:setup": "wrangler d1 execute receptia-db --file=./db/schema.sql",
+    "db:setup:local": "wrangler d1 execute receptia-db --local --file=./db/schema.sql",
+    "db:seed": "wrangler d1 execute receptia-db --file=./db/seed.sql",
+    "db:seed:local": "wrangler d1 execute receptia-db --local --file=./db/seed.sql"
+  },
+  "dependencies": {
+    "nuxt": "^4.5.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.52.1",
+    "@tailwindcss/vite": "^4.1.0",
+    "nitro-cloudflare-dev": "^0.2.2",
+    "nitropack": "^2.13.4",
+    "playwright-core": "^1.62.1",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vue-tsc": "^3.0.0",
+    "wrangler": "^4.123.0"
+  }
+}

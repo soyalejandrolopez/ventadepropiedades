@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "receptia",
+  "main": "./.output/server/index.mjs",
+  "compatibility_date": "2025-07-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./.output/public/"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "receptia-db",
+      "database_id": "88e83b53-f128-45e4-9105-ec229f3456d5",
+      "migrations_dir": "db/migrations"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "APP_URL": "https://receptia.negocios-alejandrolopezmurillo.workers.dev",
+    "APP_ENV": "production",
+    "WORKERS_AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "WOMPI_ENV": "production",
+    "PLAN_STARTER_COP": 149900,
+    "PLAN_PROFESIONAL_COP": 299900,
+    "PLAN_AGENCIA_COP": 599900
+  }
+}

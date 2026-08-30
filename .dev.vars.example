@@ -1,0 +1,25 @@
+# Copia este archivo a .dev.vars y llena tus claves de desarrollo.
+# Las variables secretas se definen así localmente; en producción usa: wrangler secret put NOMBRE
+
+# --- Cloudflare Workers AI ---
+# Modelo de LLM para el agente de voz (gratis en Workers AI). No es secreto, pero aquí se puede sobreescribir.
+WORKERS_AI_MODEL=@cf/meta/llama-3.3-70b-instruct-fp8-fast
+
+# --- Wompi (Colombia) ---
+# WOMPI_ENV=sandbox | production  (también definida en wrangler.jsonc)
+WOMPI_PUBLIC_KEY=
+WOMPI_PRIVATE_KEY=
+# "Events key" para verificar webhooks (panel Wompi -> Configuración -> Webhooks)
+WOMPI_EVENTS_KEY=
+# "Secreto de integridad" (Desarrolladores -> Secretos para integración técnica).
+# Obligatorio en Colombia: firma SHA-256 de las transacciones.
+WOMPI_INTEGRITY_KEY=
+
+# --- Vapi (agente de voz) ---
+VAPI_API_KEY=
+# Opcional: secreto que Vapi enviará en el header x-vapi-secret para autenticar webhooks
+VAPI_WEBHOOK_SECRET=
+
+# --- App ---
+# URL pública de la app (para links en webhooks/emails). En producción: https://tu-app.workers.dev
+APP_URL=http://localhost:3000
